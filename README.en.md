@@ -67,6 +67,8 @@ After installation, values are only displayed. Nothing is reported yet.
 
 ## Settings
 
+<img src="docs/optionen-1.png" width="45%" alt="Options: reporting, reading days, times and repetitions"> <img src="docs/optionen-2.png" width="45%" alt="Options: sensors and limits">
+
 | Setting | Default | Meaning |
 |---|---|---|
 | Zählerstand automatisch melden | off | Enables sending |

@@ -66,6 +66,8 @@ Nach der Installation werden nur Werte angezeigt. Gemeldet wird noch nichts.
 
 ## Einstellungen
 
+<img src="docs/optionen-1.png" width="45%" alt="Optionen: Melden, Ablesetage, Uhrzeiten und Wiederholungen"> <img src="docs/optionen-2.png" width="45%" alt="Optionen: Sensoren und Grenzwerte">
+
 | Einstellung | Vorgabe | Bedeutung |
 |---|---|---|
 | Zählerstand automatisch melden | aus | Schaltet das Senden ein |
