@@ -92,9 +92,10 @@ class Runner:
         konto = client.kontonummer()
         jetzt = dt.datetime.now(dt.timezone.utc)
         daten = client.uebersicht(konto, jetzt)
-        daten["letzter_stand"] = daten["letzter_stand_am"] = None
+        daten["letzter_stand"] = daten["letzter_stand_am"] = daten["zaehlernummer"] = None
         try:
             zaehler = client.zaehler_fuer(konto, jetzt.astimezone(at.BERLIN).date())
+            daten["zaehlernummer"] = zaehler["number"]
             staende = client.staende(konto, zaehler["id"], jetzt - dt.timedelta(days=400), jetzt)
         except oa.KeinLieferzeitraum:
             staende = []

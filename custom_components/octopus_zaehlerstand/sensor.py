@@ -11,6 +11,7 @@ STROM = (
     ("kontostand", "Kontostand Strom", SensorDeviceClass.MONETARY, "EUR"),
     ("letzter_stand", "Letzter Zählerstand bei Octopus", SensorDeviceClass.ENERGY, "kWh"),
     ("letzter_stand_am", "Datum des letzten Zählerstands", None, None),
+    ("zaehlernummer", "Zählernummer", None, None),
     ("vertragsende", "Vertragsende", None, None),
 )
 GAS = (
