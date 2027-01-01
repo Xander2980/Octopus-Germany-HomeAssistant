@@ -6,6 +6,8 @@ letzten Zählerstand und Vertragsende an. Hat oder hatte das Konto Gas, erschein
 
 Inoffizielles Projekt, nicht von Octopus.
 
+[![Unterstütze mich auf Ko-fi](https://img.shields.io/badge/Ko--fi-Unterst%C3%BCtze_mich-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/xander29)
+
 ## Voraussetzungen
 
 - Home Assistant ab 2026.12.0 mit aktivem Recorder
