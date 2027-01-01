@@ -1,5 +1,14 @@
 # Octopus Germany für Home Assistant
 
+Language / Sprache: [English](README.en.md) | [Deutsch](README.md)
+
+[![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Xander2980&repository=Octopus-Germany-HomeAssistant&category=integration)
+
+[![Release](https://img.shields.io/github/v/release/Xander2980/Octopus-Germany-HomeAssistant?logo=github)](https://github.com/Xander2980/Octopus-Germany-HomeAssistant/releases)
+![Home Assistant ≥ 2026.12.0](https://img.shields.io/badge/Home_Assistant_%E2%89%A5-2026.12.0-41BDF5?logo=homeassistant&logoColor=white)
+[![License MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Xander2980/Octopus-Germany-HomeAssistant)
+
 Meldet deinen Stromzählerstand automatisch an Octopus Energy Germany und zeigt Strompreis, Kontostand,
 letzten Zählerstand und Vertragsende an. Hat oder hatte das Konto Gas, erscheint zusätzlich das Gerät
 „Octopus Gas“ (nur Anzeige, Gasstände werden nicht gemeldet).
