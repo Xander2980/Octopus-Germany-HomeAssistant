@@ -5,7 +5,7 @@ und zeigt Strompreis, Kontostand, letzten Zählerstand und Vertragsende. Nicht v
 
 ## Installation
 HACS → ⋮ → Benutzerdefinierte Repositories → diese Repo-URL, Typ „Integration“. Herunterladen,
-Home Assistant neu starten, dann „Integration hinzufügen“ → „Octopus-Germany-HomeAssistant“.
+Home Assistant neu starten, dann „Integration hinzufügen“ → „Octopus Germany“.
 Gesendet wird erst, wenn in den Einstellungen „wirklich senden“ eingeschaltet ist.
 
 ## Verhalten
