@@ -60,8 +60,8 @@ Nach der Installation werden nur Werte angezeigt. Gemeldet wird noch nichts.
 | 1. Wiederholung nach Stunden | 2 | Weiterer Lauf nach der Meldeuhrzeit, 0 = keiner |
 | 2. Wiederholung nach Stunden | 6 | Weiterer Lauf nach der Meldeuhrzeit, 0 = keiner |
 | Werte von Octopus abfragen alle … Stunden | 6 | Aktualisierung der Sensoren |
-| Zählerstand-Sensor | `sensor.stromzahler_zahlerstand` | Wert, der gemeldet wird |
-| Quellsensor | `sensor.ltibber_0100010800ff_in_k` | Zeigt, ob der Lesekopf noch liefert |
+| Zählerstand-Sensor | dein Zählerstand-Sensor in kWh oder Wh | Wert, der gemeldet wird |
+| Quellsensor | der Sensor deines Lesekopfs | Zeigt, ob der Lesekopf noch liefert |
 | Maximales Alter in Stunden | 3 | So lange darf sich der Quellsensor vor der Ablesung nicht geändert haben |
 | Maximaler Verbrauch je Tag in kWh | 60 | Höhere Werte gelten als unplausibel |
 | Nachholfenster in Tagen | 7 | Verpasste Termine werden so lange nachgeholt |
