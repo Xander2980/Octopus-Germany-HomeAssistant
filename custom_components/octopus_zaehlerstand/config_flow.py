@@ -23,7 +23,7 @@ class Flow(config_entries.ConfigFlow, domain=DOMAIN):
             else:
                 await self.async_set_unique_id(user_input["email"].lower())
                 self._abort_if_unique_id_configured()
-                return self.async_create_entry(title="Octopus Germany", data=user_input)
+                return self.async_create_entry(title="Octopus-Germany-HomeAssistant", data=user_input)
         passwort = selector.TextSelector(selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD))
         return self.async_show_form(step_id="user", errors=errors, data_schema=vol.Schema(
             {vol.Required("email"): str, vol.Required("password"): passwort}))

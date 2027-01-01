@@ -1,11 +1,11 @@
-# Octopus Germany Zählerstand (Home-Assistant-Integration)
+# Octopus-Germany-HomeAssistant
 
 Meldet den Stromzählerstand am 15. und am Monatsletzten (Stand 23:59 Uhr) an Octopus Energy Germany
 und zeigt Strompreis, Kontostand, letzten Zählerstand und Vertragsende. Nicht von Octopus.
 
 ## Installation
 HACS → ⋮ → Benutzerdefinierte Repositories → diese Repo-URL, Typ „Integration“. Herunterladen,
-Home Assistant neu starten, dann „Integration hinzufügen“ → „Octopus Germany Zählerstand“.
+Home Assistant neu starten, dann „Integration hinzufügen“ → „Octopus-Germany-HomeAssistant“.
 Gesendet wird erst, wenn in den Einstellungen „wirklich senden“ eingeschaltet ist.
 
 ## Verhalten
