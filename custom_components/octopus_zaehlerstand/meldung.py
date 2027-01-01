@@ -82,6 +82,7 @@ class Lauf:
         self.schlafen = schlafen
         self.ausgabe = ausgabe
         self._konto = None
+        self.anmeldung_abgelehnt = False
 
     # --- Hilfen ------------------------------------------------------------
     def hinweis(self, titel, text):
@@ -214,6 +215,8 @@ class Lauf:
         except (ha_quelle.DienstNichtErreichbar, oa.Voruebergehend) as ex:
             return self._voruebergehend(datum, stand, str(ex))
         except (ha_quelle.UngueltigerWert, Unplausibel, oa.Anmeldefehler, oa.Dauerhaft) as ex:
+            if isinstance(ex, oa.Anmeldefehler) and not isinstance(ex, oa.CaptchaVerlangt):
+                self.anmeldung_abgelehnt = True
             # CAPTCHA/MFA (CaptchaVerlangt ist ein Anmeldefehler) wird nie umgangen: abbrechen und melden
             return self._fehlschlag(datum, stand, str(ex), eintrag)
 

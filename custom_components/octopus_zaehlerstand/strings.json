@@ -7,6 +7,13 @@
           "email": "E-Mail",
           "password": "Passwort"
         }
+      },
+      "reauth_confirm": {
+        "title": "Neu anmelden",
+        "description": "Octopus lehnt die Anmeldung für {email} ab. Bitte das aktuelle Passwort eingeben.",
+        "data": {
+          "password": "Passwort"
+        }
       }
     },
     "error": {
@@ -14,7 +21,8 @@
       "verbindung": "Octopus nicht erreichbar"
     },
     "abort": {
-      "already_configured": "Bereits eingerichtet"
+      "already_configured": "Bereits eingerichtet",
+      "reauth_successful": "Neu angemeldet"
     }
   },
   "options": {

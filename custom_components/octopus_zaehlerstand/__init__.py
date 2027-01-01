@@ -5,6 +5,7 @@ import logging
 import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse, callback
+from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.event import async_track_time_change
 from homeassistant.helpers.start import async_at_started
@@ -40,6 +41,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     async def laden():
         try:
             return await hass.async_add_executor_job(runner.uebersicht)
+        except oa.CaptchaVerlangt as ex:  # ein neues Passwort hilft hier nicht
+            raise UpdateFailed(str(ex)) from ex
+        except oa.Anmeldefehler as ex:
+            raise ConfigEntryAuthFailed(str(ex)) from ex
         except oa.OctopusFehler as ex:
             raise UpdateFailed(str(ex)) from ex
 

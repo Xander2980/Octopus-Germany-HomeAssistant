@@ -55,6 +55,19 @@ class LaufTest(unittest.TestCase):
         lauf.termin(TAG)
         self.assertEqual(zeiten, [dt.datetime(2026, 12, 31, 11, tzinfo=UTC)])
 
+    def test_abgelehnte_anmeldung(self):
+        for fehler, erwartet in ((oa.Anmeldefehler, True), (oa.CaptchaVerlangt, False)):
+            kraken = Kraken()
+
+            def abgelehnt(*_, fehler=fehler):
+                raise fehler("abgelehnt")
+
+            kraken.kontonummer = abgelehnt
+            lauf = self.lauf(kraken)
+            self.assertEqual(lauf.termin(TAG), meldung.Ergebnis.FEHLGESCHLAGEN)
+            self.assertEqual(lauf.anmeldung_abgelehnt, erwartet)
+            self.assertEqual(kraken.gesendet, [])
+
     def lauf(self, kraken, wert=12679, senden=True):
         ordner = tempfile.TemporaryDirectory()
         self.addCleanup(ordner.cleanup)

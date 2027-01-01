@@ -60,8 +60,10 @@ class Runner:
                         o["ha_sensor"], o["ha_quellsensor"], float(o["max_alter_stunden"]))
                 except ha_quelle.UngueltigerWert as ex:
                     werte[stich] = ex
-            ergebnisse = await self.hass.async_add_executor_job(
+            ergebnisse, abgelehnt = await self.hass.async_add_executor_job(
                 self._lauf, termine, werte, senden, datum is not None, jetzt)
+        if abgelehnt:
+            self.entry.async_start_reauth(self.hass)
         return {tag.isoformat(): ergebnis for tag, ergebnis in ergebnisse.items()}
 
     def _hinweis(self, titel, text):
@@ -94,7 +96,8 @@ class Runner:
         )
         if senden:
             lauf.verpasste_pruefen(jetzt)
-        return lauf.run(termine, None, neu_versuchen=neu_versuchen)
+        ergebnisse = lauf.run(termine, None, neu_versuchen=neu_versuchen)
+        return ergebnisse, lauf.anmeldung_abgelehnt
 
     def _log(self, text):
         logging.getLogger(__package__).info("%s", text)

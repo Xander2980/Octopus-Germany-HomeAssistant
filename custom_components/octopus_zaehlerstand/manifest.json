@@ -9,5 +9,6 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/Xander2980/Octopus-Germany-HomeAssistant/issues",
   "requirements": [],
-  "version": "1.3.1"
+  "single_config_entry": true,
+  "version": "1.4.0"
 }
