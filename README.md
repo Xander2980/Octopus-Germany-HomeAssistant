@@ -16,12 +16,22 @@ Inoffizielles Projekt, nicht von Octopus.
 
 ## Installation
 
-1. HACS → ⋮ → **Benutzerdefinierte Repositories**
-2. `https://github.com/Xander2980/Octopus-Germany-HomeAssistant` eintragen, Typ **Integration**
-3. **Octopus Germany** herunterladen
-4. Home Assistant neu starten
-5. **Einstellungen → Geräte & Dienste → Integration hinzufügen → Octopus Germany**
-6. E-Mail und Passwort vom Kundenportal eingeben
+Direkt in Home Assistant öffnen (HACS wird benötigt):
+
+[![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Xander2980&repository=Octopus-Germany-HomeAssistant&category=integration)
+
+1. **Octopus Germany** in HACS herunterladen (oder: HACS → ⋮ → **Benutzerdefinierte Repositories** →
+   `https://github.com/Xander2980/Octopus-Germany-HomeAssistant`, Typ **Integration**).
+2. Home Assistant neu starten.
+3. Integration hinzufügen:
+
+   [![Integration hinzufügen](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=octopus_zaehlerstand)
+
+   Oder: **Einstellungen → Geräte & Dienste → Integration hinzufügen → Octopus Germany**.
+4. E-Mail und Passwort vom Kundenportal eingeben.
+
+**Manuell:** `custom_components/octopus_zaehlerstand` nach `/config/custom_components/` kopieren und
+Home Assistant neu starten.
 
 ## Einrichtung
 
