@@ -49,14 +49,18 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.runtime_data = (runner, coordinator)
 
     async def lauf(*_):
-        await runner.melden()
+        if runner.optionen["senden"]:
+            await runner.melden()
         await coordinator.async_request_refresh()
 
     @callback
     def beim_start(_hass):
         entry.async_create_background_task(hass, lauf(), f"{DOMAIN}_start")
 
-    entry.async_on_unload(async_track_time_change(hass, lauf, hour=[1, 3, 7], minute=0, second=0))
+    # zur eingestellten Uhrzeit, als Wiederholung 2 und 6 Stunden später
+    zeit = runner.sendezeit
+    stunden = sorted({(zeit.hour + plus) % 24 for plus in (0, 2, 6)})
+    entry.async_on_unload(async_track_time_change(hass, lauf, hour=stunden, minute=zeit.minute, second=0))
     entry.async_on_unload(async_at_started(hass, beim_start))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True

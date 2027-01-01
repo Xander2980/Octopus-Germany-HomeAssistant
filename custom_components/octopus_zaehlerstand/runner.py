@@ -28,6 +28,10 @@ class Runner:
     def optionen(self):
         return {**STANDARD, **self.entry.options}
 
+    @property
+    def sendezeit(self):
+        return dt.time.fromisoformat(self.optionen["uhrzeit"])
+
     def client(self):
         return oa.KrakenClient(email=self.entry.data["email"], passwort=self.entry.data["password"])
 
@@ -35,10 +39,12 @@ class Runner:
         o = self.optionen
         senden = o["senden"] if senden is None else senden
         jetzt = dt_util.utcnow()
-        if datum and at.sendezeitpunkt(datum) > jetzt:
-            raise HomeAssistantError(f"{datum:%d.%m.%Y} kann erst am Folgetag ab 01:00 Uhr gemeldet werden")
+        if datum and at.sendezeitpunkt(datum, self.sendezeit) > jetzt:
+            raise HomeAssistantError(
+                f"{datum:%d.%m.%Y} kann erst am Folgetag ab {self.sendezeit:%H:%M} Uhr gemeldet werden")
         async with self.sperre:
-            termine = [datum] if datum else at.faellige_termine(jetzt, int(o["nachhol_tage"]))
+            termine = [datum] if datum else at.faellige_termine(
+                jetzt, int(o["nachhol_tage"]), o["stichtage"], self.sendezeit)
             werte = {}
             for tag in termine:
                 stich = at.stichzeitpunkt(tag)

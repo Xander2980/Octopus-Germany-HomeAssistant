@@ -11,6 +11,7 @@ paket = types.ModuleType("oz")
 paket.__path__ = [str(ORDNER)]
 sys.modules["oz"] = paket
 
+from oz import ablesetermine as at  # noqa: E402
 from oz import ha_quelle, meldung, status as st  # noqa: E402
 from oz import octopus_api as oa  # noqa: E402
 
@@ -97,6 +98,15 @@ class UebersichtTest(unittest.TestCase):
                       "product": {"fullName": "neu"}, "unitRateGrossRateInformation": [{"grossRate": "33.5342"}]}]}]}]}
         e = oa.auswerten(konto, dt.datetime(2027, 1, 1, tzinfo=UTC))
         self.assertEqual((e["preis"], e["kontostand"], e["tarif"]), (0.335342, -12.34, "neu"))
+
+
+class TerminTest(unittest.TestCase):
+    def test_eigene_tage_und_uhrzeit(self):
+        jetzt = dt.datetime(2027, 1, 2, 6, 0, tzinfo=UTC)
+        self.assertEqual(at.faellige_termine(jetzt), [TAG])
+        self.assertEqual(at.faellige_termine(jetzt, 7, ["1"], dt.time(6)), [dt.date(2027, 1, 1)])
+        self.assertEqual(at.faellige_termine(jetzt, 7, ["1"], dt.time(8)), [])
+        self.assertEqual(at.faellige_termine(jetzt, 7, []), [])
 
 
 class GasTest(unittest.TestCase):

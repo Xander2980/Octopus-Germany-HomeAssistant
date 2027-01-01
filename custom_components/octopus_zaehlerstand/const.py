@@ -2,6 +2,8 @@ DOMAIN = "octopus_zaehlerstand"
 HINWEIS_ID = "octopus_zaehlerstand"
 STANDARD = {
     "senden": False,
+    "stichtage": ["15", "letzter"],
+    "uhrzeit": "01:00:00",
     "ha_sensor": "sensor.stromzahler_zahlerstand",
     "ha_quellsensor": "sensor.ltibber_0100010800ff_in_k",
     "max_alter_stunden": 3.0,

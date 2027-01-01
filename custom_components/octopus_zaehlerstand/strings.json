@@ -21,7 +21,9 @@
     "step": {
       "init": {
         "data": {
-          "senden": "Zählerstand wirklich senden (aus = Probelauf)",
+          "senden": "Zählerstand automatisch melden",
+          "stichtage": "Ablesetage (Stand von 23:59 Uhr)",
+          "uhrzeit": "Uhrzeit der Meldung (am Folgetag)",
           "ha_sensor": "Zählerstand-Sensor",
           "ha_quellsensor": "Quellsensor (zeigt, ob der Lesekopf noch liefert)",
           "max_alter_stunden": "Maximales Alter in Stunden",
