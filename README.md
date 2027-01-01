@@ -142,6 +142,10 @@ nicht an einem Konto getestet.
   [abgeschlossene Ladefenster](https://developer.oeg-kraken.energy/graphql/reference/queries/completeddispatches/)
 - [Gaszählerstand melden](https://developer.oeg-kraken.energy/graphql/reference/mutations/)
 
+## Unterstützen
+
+Wenn dir die Integration hilft: [Unterstütze mich auf Ko-fi](https://ko-fi.com/xander29).
+
 ## Tests
 
     python -m unittest discover -s tests
