@@ -44,7 +44,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             raise UpdateFailed(str(ex)) from ex
 
     coordinator = DataUpdateCoordinator(hass, _LOGGER, config_entry=entry, name=DOMAIN,
-                                        update_method=laden, update_interval=dt.timedelta(hours=6))
+                                        update_method=laden,
+                                        update_interval=dt.timedelta(hours=float(runner.optionen["abfrage_stunden"])))
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = (runner, coordinator)
 
@@ -57,9 +58,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     def beim_start(_hass):
         entry.async_create_background_task(hass, lauf(), f"{DOMAIN}_start")
 
-    # zur eingestellten Uhrzeit, als Wiederholung 2 und 6 Stunden später
+    # zur eingestellten Uhrzeit, dazu die eingestellten Wiederholungen (0 = keine)
     zeit = runner.sendezeit
-    stunden = sorted({(zeit.hour + plus) % 24 for plus in (0, 2, 6)})
+    plus = [int(runner.optionen[k]) for k in ("wiederholung_1", "wiederholung_2")]
+    stunden = sorted({(zeit.hour + p) % 24 for p in [0, *plus]})
     entry.async_on_unload(async_track_time_change(hass, lauf, hour=stunden, minute=zeit.minute, second=0))
     entry.async_on_unload(async_at_started(hass, beim_start))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)

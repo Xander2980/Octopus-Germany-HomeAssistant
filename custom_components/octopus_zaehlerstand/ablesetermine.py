@@ -21,9 +21,9 @@ def ist_ablesetag(tag, stichtage=STICHTAGE):
     return str(tag.day) in stichtage or ("letzter" in stichtage and tag == monatsletzter(tag.year, tag.month))
 
 
-def stichzeitpunkt(ablesetag):
-    """23:59 Uhr am Ablesetag in deutscher Zeit (Sommer- oder Winterzeit), als UTC."""
-    return dt.datetime.combine(ablesetag, STICHZEIT, tzinfo=BERLIN).astimezone(dt.timezone.utc)
+def stichzeitpunkt(ablesetag, stichzeit=STICHZEIT):
+    """Ablesezeit (Vorgabe 23:59 Uhr) am Ablesetag in deutscher Zeit (Sommer- oder Winterzeit), als UTC."""
+    return dt.datetime.combine(ablesetag, stichzeit, tzinfo=BERLIN).astimezone(dt.timezone.utc)
 
 
 def sendezeitpunkt(ablesetag, sendezeit=SENDEZEIT):

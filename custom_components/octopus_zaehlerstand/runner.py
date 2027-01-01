@@ -32,6 +32,10 @@ class Runner:
     def sendezeit(self):
         return dt.time.fromisoformat(self.optionen["uhrzeit"])
 
+    @property
+    def ablesezeit(self):
+        return dt.time.fromisoformat(self.optionen["ablesezeit"])
+
     def client(self):
         return oa.KrakenClient(email=self.entry.data["email"], passwort=self.entry.data["password"])
 
@@ -47,7 +51,7 @@ class Runner:
                 jetzt, int(o["nachhol_tage"]), o["stichtage"], self.sendezeit)
             werte = {}
             for tag in termine:
-                stich = at.stichzeitpunkt(tag)
+                stich = at.stichzeitpunkt(tag, self.ablesezeit)
                 try:
                     werte[stich] = await get_instance(self.hass).async_add_executor_job(
                         ha_quelle.zaehlerstand_zum, Verlauf(self.hass), stich,
@@ -79,7 +83,8 @@ class Runner:
             einstellungen=meldung.Einstellungen(
                 max_kwh_pro_tag=float(o["max_kwh_pro_tag"]),
                 nachhol_tage=int(o["nachhol_tage"]),
-                max_versuche=int(o["max_versuche"])),
+                max_versuche=int(o["max_versuche"]),
+                ablesezeit=self.ablesezeit),
             senden=senden,
             hinweis=self._hinweis,
             protokoll=lambda **f: st.protokolliere(self.ordner / "protokoll.jsonl", **f),

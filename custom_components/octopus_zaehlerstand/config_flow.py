@@ -46,14 +46,18 @@ class Optionen(config_entries.OptionsFlowWithReload):
                 min=von, max=bis, step=schritt, mode=selector.NumberSelectorMode.BOX))
 
         tage = selector.SelectSelector(selector.SelectSelectorConfig(
-            options=[{"value": str(t), "label": f"{t}."} for t in range(1, 29)]
+            options=[{"value": str(t), "label": f"{t}."} for t in range(1, 32)]
             + [{"value": "letzter", "label": "Monatsletzter"}],
             multiple=True, mode=selector.SelectSelectorMode.DROPDOWN))
 
         felder = {
             "senden": bool,
             "stichtage": tage,
+            "ablesezeit": selector.TimeSelector(),
             "uhrzeit": selector.TimeSelector(),
+            "wiederholung_1": zahl(0, 23),
+            "wiederholung_2": zahl(0, 23),
+            "abfrage_stunden": zahl(1, 24),
             "ha_sensor": sensor,
             "ha_quellsensor": sensor,
             "max_alter_stunden": zahl(0.5, 48, 0.5),

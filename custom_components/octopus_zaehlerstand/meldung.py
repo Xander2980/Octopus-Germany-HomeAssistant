@@ -8,10 +8,11 @@ from . import octopus_api as oa
 from . import status as st
 
 class Einstellungen:
-    def __init__(self, max_kwh_pro_tag=60.0, nachhol_tage=7, max_versuche=12, versuche_pro_lauf=3,
+    def __init__(self, max_kwh_pro_tag=60.0, nachhol_tage=7, max_versuche=12, versuche_pro_lauf=3, ablesezeit=at.STICHZEIT,
                  wartezeiten=(30, 120), kontonummer=None, zaehlernummer=None):
         self.max_kwh_pro_tag = max_kwh_pro_tag
         self.nachhol_tage = nachhol_tage
+        self.ablesezeit = ablesezeit
         self.max_versuche = max_versuche
         self.versuche_pro_lauf = versuche_pro_lauf
         self.wartezeiten = wartezeiten
@@ -131,11 +132,11 @@ class Lauf:
             self.ausgabe(f"{datum:%d.%m.%Y}: bereits {eintrag['status']} – nichts zu tun")
             return Ergebnis.UEBERSPRUNGEN
 
-        self.ausgabe(f"{datum:%d.%m.%Y}: Stichzeitpunkt {at.stichzeitpunkt(datum).astimezone(at.BERLIN):%d.%m.%Y %H:%M %Z}")
+        self.ausgabe(f"{datum:%d.%m.%Y}: Stichzeitpunkt {at.stichzeitpunkt(datum, self.e.ablesezeit).astimezone(at.BERLIN):%d.%m.%Y %H:%M %Z}")
         stand = None
         try:
             # 1. Zählerstand aus Home Assistant
-            stand = stand_vorgabe if stand_vorgabe is not None else self.ha_lesen(at.stichzeitpunkt(datum))
+            stand = stand_vorgabe if stand_vorgabe is not None else self.ha_lesen(at.stichzeitpunkt(datum, self.e.ablesezeit))
             self.ausgabe(f"  Zählerstand: {stand} kWh" + (" (manuell vorgegeben)" if stand_vorgabe is not None else ""))
 
             # 2. Zähler bei Octopus und vorhandene Stände

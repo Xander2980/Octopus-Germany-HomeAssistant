@@ -47,6 +47,14 @@ class Kraken:
 
 
 class LaufTest(unittest.TestCase):
+    def test_eigene_ablesezeit(self):
+        zeiten = []
+        lauf = self.lauf(Kraken(), senden=False)
+        lauf.e = meldung.Einstellungen(ablesezeit=dt.time(12))
+        lauf.ha_lesen = lambda stich: zeiten.append(stich) or 12679
+        lauf.termin(TAG)
+        self.assertEqual(zeiten, [dt.datetime(2026, 12, 31, 11, tzinfo=UTC)])
+
     def lauf(self, kraken, wert=12679, senden=True):
         ordner = tempfile.TemporaryDirectory()
         self.addCleanup(ordner.cleanup)
@@ -107,6 +115,7 @@ class TerminTest(unittest.TestCase):
         self.assertEqual(at.faellige_termine(jetzt, 7, ["1"], dt.time(6)), [dt.date(2027, 1, 1)])
         self.assertEqual(at.faellige_termine(jetzt, 7, ["1"], dt.time(8)), [])
         self.assertEqual(at.faellige_termine(jetzt, 7, []), [])
+        self.assertEqual(at.stichzeitpunkt(TAG, dt.time(12)), dt.datetime(2026, 12, 31, 11, tzinfo=UTC))
 
 
 class GasTest(unittest.TestCase):

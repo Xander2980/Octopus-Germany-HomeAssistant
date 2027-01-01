@@ -22,8 +22,12 @@
       "init": {
         "data": {
           "senden": "Zählerstand automatisch melden",
-          "stichtage": "Ablesetage (Stand von 23:59 Uhr)",
+          "stichtage": "Ablesetage",
+          "ablesezeit": "Uhrzeit der Ablesung (am Ablesetag)",
           "uhrzeit": "Uhrzeit der Meldung (am Folgetag)",
+          "wiederholung_1": "1. Wiederholung nach Stunden (0 = keine)",
+          "wiederholung_2": "2. Wiederholung nach Stunden (0 = keine)",
+          "abfrage_stunden": "Werte von Octopus abfragen alle … Stunden",
           "ha_sensor": "Zählerstand-Sensor",
           "ha_quellsensor": "Quellsensor (zeigt, ob der Lesekopf noch liefert)",
           "max_alter_stunden": "Maximales Alter in Stunden",
