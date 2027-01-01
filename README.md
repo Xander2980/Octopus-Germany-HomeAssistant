@@ -169,8 +169,6 @@ nicht an einem Konto getestet.
 
 ## Unterstützen
 
-Wenn dir die Integration hilft: [Unterstütze mich auf Ko-fi](https://ko-fi.com/xander29).
-
 [![Unterstütze mich auf Ko-fi](https://img.shields.io/badge/Ko--fi-Unterst%C3%BCtze_mich-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/xander29)
 
 ## Tests

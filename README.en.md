@@ -170,8 +170,6 @@ on an account.
 
 ## Support
 
-If the integration helps you: [support me on Ko-fi](https://ko-fi.com/xander29).
-
 [![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-Support_me-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/xander29)
 
 ## Tests
