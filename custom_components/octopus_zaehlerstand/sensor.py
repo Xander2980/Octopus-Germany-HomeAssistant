@@ -1,3 +1,5 @@
+from datetime import date
+
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
@@ -8,8 +10,8 @@ SENSOREN = (
     ("preis", "Strompreis", None, "EUR/kWh"),
     ("kontostand", "Kontostand Strom", SensorDeviceClass.MONETARY, "EUR"),
     ("letzter_stand", "Letzter Zählerstand bei Octopus", SensorDeviceClass.ENERGY, "kWh"),
-    ("letzter_stand_am", "Datum des letzten Zählerstands", SensorDeviceClass.DATE, None),
-    ("vertragsende", "Vertragsende", SensorDeviceClass.DATE, None),
+    ("letzter_stand_am", "Datum des letzten Zählerstands", None, None),
+    ("vertragsende", "Vertragsende", None, None),
 )
 
 
@@ -34,7 +36,9 @@ class OctopusSensor(CoordinatorEntity, SensorEntity):
 
     @property
     def native_value(self):
-        return (self.coordinator.data or {}).get(self.schluessel)
+        wert = (self.coordinator.data or {}).get(self.schluessel)
+        # als Text, weil Home Assistant Datumswerte sonst als JJJJ-MM-TT anzeigt
+        return wert.strftime("%d.%m.%Y") if isinstance(wert, date) else wert
 
     @property
     def extra_state_attributes(self):
