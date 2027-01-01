@@ -36,9 +36,13 @@ class Flow(config_entries.ConfigFlow, domain=DOMAIN):
 
 class Optionen(config_entries.OptionsFlowWithReload):
     async def async_step_init(self, user_input=None):
+        errors = {}
         if user_input is not None:
-            return self.async_create_entry(title="", data=user_input)
-        jetzt = {**STANDARD, **self.config_entry.options}
+            if user_input["senden"] and not user_input.get("ha_sensor"):
+                errors["ha_sensor"] = "sensor_fehlt"
+            else:
+                return self.async_create_entry(title="", data=user_input)
+        jetzt = {**STANDARD, **self.config_entry.options, **(user_input or {})}
         sensor = selector.EntitySelector(selector.EntitySelectorConfig(domain="sensor"))
 
         def zahl(von, bis, schritt=1):
@@ -65,5 +69,11 @@ class Optionen(config_entries.OptionsFlowWithReload):
             "nachhol_tage": zahl(1, 31),
             "max_versuche": zahl(1, 50),
         }
-        return self.async_show_form(step_id="init", data_schema=vol.Schema(
-            {vol.Required(name, default=jetzt[name]): typ for name, typ in felder.items()}))
+        schema = {}
+        for name, typ in felder.items():
+            if typ is sensor:  # ohne Vorgabe: jeder wählt seine eigenen Sensoren
+                schluessel = vol.Optional(name, description={"suggested_value": jetzt[name]})
+            else:
+                schluessel = vol.Required(name, default=jetzt[name])
+            schema[schluessel] = typ
+        return self.async_show_form(step_id="init", errors=errors, data_schema=vol.Schema(schema))

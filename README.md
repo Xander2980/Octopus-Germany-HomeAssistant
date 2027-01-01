@@ -44,8 +44,8 @@ Home Assistant neu starten.
 Nach der Installation werden nur Werte angezeigt. Gemeldet wird noch nichts.
 
 1. Bei der Integration auf **Konfigurieren** klicken.
-2. Bei **Zählerstand-Sensor** und **Quellsensor** deine eigenen Sensoren wählen. Die Vorgaben passen nur
-   zur Anlage des Autors. Hast du nur einen Sensor, wähle ihn bei beiden.
+2. Bei **Zählerstand-Sensor** und **Quellsensor** deine eigenen Sensoren wählen.
+   Hast du nur einen Sensor, wähle ihn bei beiden.
 3. Probelauf starten (siehe [Aktion](#aktion-zählerstand-melden)) und das Ergebnis prüfen.
 4. Erst dann **Zählerstand automatisch melden** einschalten.
 

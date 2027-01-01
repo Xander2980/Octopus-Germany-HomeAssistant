@@ -18,6 +18,9 @@
     }
   },
   "options": {
+    "error": {
+      "sensor_fehlt": "Zum automatischen Melden bitte einen Zählerstand-Sensor wählen"
+    },
     "step": {
       "init": {
         "data": {
