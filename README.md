@@ -1,22 +1,147 @@
-# Octopus-Germany-HomeAssistant
+# Octopus Germany für Home Assistant
 
-Meldet den Stromzählerstand an den eingestellten Ablesetagen (Vorgabe: 15. und Monatsletzter, Stand zur Ablesezeit, Vorgabe 23:59 Uhr) an Octopus Energy Germany
-und zeigt Strompreis, Kontostand, letzten Zählerstand und Vertragsende. Hat oder hatte das Konto\nGas, erscheint zusätzlich das Gerät „Octopus Gas“ (nur Anzeige, Gasstände werden nicht gemeldet). Nicht von Octopus.
+Meldet deinen Stromzählerstand automatisch an Octopus Energy Germany und zeigt Strompreis, Kontostand,
+letzten Zählerstand und Vertragsende an. Hat oder hatte das Konto Gas, erscheint zusätzlich das Gerät
+„Octopus Gas“ (nur Anzeige, Gasstände werden nicht gemeldet).
+
+Inoffizielles Projekt, nicht von Octopus.
+
+## Voraussetzungen
+
+- Home Assistant ab 2026.12.0 mit aktivem Recorder
+- [HACS](https://hacs.xyz)
+- E-Mail und Passwort vom Octopus-Kundenportal
+- Ein Sensor in Home Assistant mit deinem Zählerstand in kWh oder Wh (z. B. von einem Lesekopf).
+  Nur nötig, wenn gemeldet werden soll.
 
 ## Installation
-HACS → ⋮ → Benutzerdefinierte Repositories → diese Repo-URL, Typ „Integration“. Herunterladen,
-Home Assistant neu starten, dann „Integration hinzufügen“ → „Octopus Germany“.
-Gemeldet wird erst, wenn in den Einstellungen „Zählerstand automatisch melden“ eingeschaltet ist.
-Dort lassen sich auch Ablesetage, Ablese- und Meldeuhrzeit, Wiederholungen und Abfrageabstand wählen.
 
-## Verhalten
-Läuft beim Start, zur eingestellten Uhrzeit (Vorgabe 01:00) sowie zu den Wiederholungen (Vorgabe 2 und 6 Stunden später). Vor dem Senden wird bei Octopus auf Doppelmeldung geprüft,
-veraltete oder unplausible Werte werden nicht gesendet. Aktion `octopus_zaehlerstand.melden` für
-Probelauf oder Nachmelden.
+1. HACS → ⋮ → **Benutzerdefinierte Repositories**
+2. `https://github.com/Xander2980/Octopus-Germany-HomeAssistant` eintragen, Typ **Integration**
+3. **Octopus Germany** herunterladen
+4. Home Assistant neu starten
+5. **Einstellungen → Geräte & Dienste → Integration hinzufügen → Octopus Germany**
+6. E-Mail und Passwort vom Kundenportal eingeben
 
-## Herkunft
-Die Wahl der API-Felder für Preis und Kontostand orientiert sich an
-[thecem/octopus_germany](https://github.com/thecem/octopus_germany) (MIT).
+## Einrichtung
+
+Nach der Installation werden nur Werte angezeigt. Gemeldet wird noch nichts.
+
+1. Bei der Integration auf **Konfigurieren** klicken.
+2. Bei **Zählerstand-Sensor** und **Quellsensor** deine eigenen Sensoren wählen. Die Vorgaben passen nur
+   zur Anlage des Autors. Hast du nur einen Sensor, wähle ihn bei beiden.
+3. Probelauf starten (siehe [Aktion](#aktion-zählerstand-melden)) und das Ergebnis prüfen.
+4. Erst dann **Zählerstand automatisch melden** einschalten.
+
+## Einstellungen
+
+| Einstellung | Vorgabe | Bedeutung |
+|---|---|---|
+| Zählerstand automatisch melden | aus | Schaltet das Senden ein |
+| Ablesetage | 15. und Monatsletzter | Tage, für die gemeldet wird. Mehrfachauswahl |
+| Uhrzeit der Ablesung | 23:59 | Zählerstand zu diesem Zeitpunkt am Ablesetag |
+| Uhrzeit der Meldung | 01:00 | Gesendet wird am Folgetag ab dieser Uhrzeit |
+| 1. Wiederholung nach Stunden | 2 | Weiterer Lauf nach der Meldeuhrzeit, 0 = keiner |
+| 2. Wiederholung nach Stunden | 6 | Weiterer Lauf nach der Meldeuhrzeit, 0 = keiner |
+| Werte von Octopus abfragen alle … Stunden | 6 | Aktualisierung der Sensoren |
+| Zählerstand-Sensor | `sensor.stromzahler_zahlerstand` | Wert, der gemeldet wird |
+| Quellsensor | `sensor.ltibber_0100010800ff_in_k` | Zeigt, ob der Lesekopf noch liefert |
+| Maximales Alter in Stunden | 3 | So lange darf sich der Quellsensor vor der Ablesung nicht geändert haben |
+| Maximaler Verbrauch je Tag in kWh | 60 | Höhere Werte gelten als unplausibel |
+| Nachholfenster in Tagen | 7 | Verpasste Termine werden so lange nachgeholt |
+| Maximale Fehlversuche | 12 | Danach gilt der Termin als fehlgeschlagen |
+
+## Sensoren
+
+**Octopus Strom**
+
+| Sensor | Einheit |
+|---|---|
+| Strompreis (brutto, Attribut `tarif`) | EUR/kWh |
+| Kontostand Strom | EUR |
+| Letzter Zählerstand bei Octopus | kWh |
+| Datum des letzten Zählerstands | |
+| Zählernummer | |
+| Vertragsende | |
+
+**Octopus Gas** (nur wenn das Konto Gas hat oder hatte)
+
+| Sensor | Einheit |
+|---|---|
+| Vertrag (aktiv oder beendet) | |
+| Tarif | |
+| Preis (nur wenn beim Einrichten ein Preis vorlag) | EUR/kWh |
+| Kontostand | EUR |
+| Letzter Zählerstand | m³ |
+| Datum des letzten Zählerstands | |
+| Zählernummer | |
+| Vertragsende | |
+
+## So läuft das Melden
+
+Die Integration läuft beim Start, zur Meldeuhrzeit und zu den Wiederholungen. Vor dem Senden prüft sie:
+
+- Liefert Octopus an diesem Datum Strom über den Zähler?
+- Ist der Stand schon bei Octopus vorhanden? Dann wird nichts gesendet.
+- Liegt dort ein abweichender Stand von dir? Dann wird nichts gesendet.
+- Ist der Wert aktuell und plausibel (nicht kleiner als frühere Stände, nicht über dem Tagesmaximum)?
+
+Der Wert wird auf ganze kWh abgerundet. Erfolg und Fehler erscheinen als Benachrichtigung in Home Assistant.
+
+## Aktion: Zählerstand melden
+
+**Entwicklerwerkzeuge → Aktionen → `octopus_zaehlerstand.melden`**
+
+Probelauf, sendet nichts:
+
+```yaml
+action: octopus_zaehlerstand.melden
+data:
+  senden: false
+```
+
+Einen bestimmten Ablesetag nachmelden:
+
+```yaml
+action: octopus_zaehlerstand.melden
+data:
+  datum: "2026-12-31"
+  senden: true
+```
+
+Ohne `datum` werden die fälligen Termine bearbeitet, ohne `senden` gilt die Einstellung der Integration.
+Gibt es keinen fälligen Termin, ist das Ergebnis leer. Für einen Probelauf dann ein `datum` angeben.
+
+## Fehlerhilfe
+
+| Problem | Lösung |
+|---|---|
+| Anmeldung fehlgeschlagen | E-Mail und Passwort im Kundenportal testen. Verlangt Octopus ein CAPTCHA oder einen zweiten Faktor, funktioniert die Anmeldung nicht |
+| Sensor hat keinen gültigen Wert | Sensor und Recorder prüfen: für den Ablesezeitpunkt muss Verlauf vorhanden sein |
+| Sensor ist veraltet | Lesekopf prüfen, ggf. „Maximales Alter“ erhöhen |
+| Unplausibler Wert | Stand mit dem Kundenportal vergleichen, ggf. Tagesmaximum anpassen |
+| Termin fehlgeschlagen | Ursache beheben, dann die Aktion mit `datum` und `senden: true` ausführen |
+
+Details stehen in `config/octopus_zaehlerstand/protokoll.jsonl` (je Lauf) und `status.json` (je Ablesetag).
+
+**Nicht unterstützt:** Zweitarifzähler, mehrere gleichzeitig aktive Stromzähler, mehrere aktive Konten.
+
+## Was die API noch kann
+
+Die folgenden Funktionen sind **nicht eingebaut**. Sie stehen in der
+[API-Dokumentation von Octopus Germany](https://developer.oeg-kraken.energy/graphql/reference/), wurden aber
+nicht an einem Konto getestet.
+
+- [Rechnungen, Buchungen, Abschlagsplan, Zahlungen, Jahresabrechnungen](https://developer.oeg-kraken.energy/graphql/reference/objects/accounttype/)
+- [Verbrauch stündlich oder alle 15 Minuten](https://octopusenergy.de/blog/tipps-tricks/auf-der-suche-nach-deutschen-energie-vorreitern) (nur mit Smart Meter)
+- [Börsenpreise (EPEX) im 15-Minuten-Raster](https://developer.oeg-kraken.energy/graphql/reference/queries/epexdayaheadprices/)
+- [Geschätzter Verbrauch für einen Zeitraum](https://developer.oeg-kraken.energy/graphql/reference/queries/estimatedelectricityconsumption/)
+- [Plausibilitätsprüfung eines Zählerstands vor dem Senden](https://developer.oeg-kraken.energy/graphql/reference/queries/checkelectricitymeterreadingplausibility/)
+- E-Auto und Wallbox: [Geräte](https://developer.oeg-kraken.energy/graphql/reference/queries/devices/),
+  [geplante](https://developer.oeg-kraken.energy/graphql/reference/queries/flexplanneddispatches/) und
+  [abgeschlossene Ladefenster](https://developer.oeg-kraken.energy/graphql/reference/queries/completeddispatches/)
+- [Gaszählerstand melden](https://developer.oeg-kraken.energy/graphql/reference/mutations/)
 
 ## Tests
+
     python -m unittest discover -s tests
