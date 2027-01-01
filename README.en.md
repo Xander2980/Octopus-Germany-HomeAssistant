@@ -18,6 +18,8 @@ labels are quoted as they appear.
 
 ![The integration in Home Assistant with the devices Octopus Strom and Octopus Gas](docs/screenshot.png)
 
+![Sensors of the Octopus Strom device, meter number blacked out](docs/screenshot-strom.png)
+
 ### 💚 Support me: a coffee for the meter ☕⚡
 
 **No more typing in meter readings?** Then feel free to buy me a coffee for it. 💚
