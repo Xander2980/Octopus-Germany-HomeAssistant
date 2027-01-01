@@ -82,6 +82,24 @@ Q_UEBERSICHT = """query Uebersicht($konto: String!) {
   }
 }"""
 
+Q_GAS = """query Gas($konto: String!) {
+  account(accountNumber: $konto) {
+    ledgers { ledgerType balance }
+    allProperties {
+      gasMalos {
+        agreements { validFrom validTo product { fullName } unitRateGrossRateInformation { grossRate } }
+        meters { id number }
+      }
+    }
+  }
+}"""
+
+Q_GAS_STAENDE = """query GasStaende($konto: String!, $zaehler: ID!) {
+  gasMeterReadings(accountNumber: $konto, meterId: $zaehler, first: 100) {
+    edges { node { value readAt } }
+  }
+}"""
+
 Q_REGISTER = """query Register($konto: String!, $zaehler: ID!) {
   electricityMeterReadingsByRegister(accountNumber: $konto, meterId: $zaehler) {
     registers { obisCode registerType activeFrom activeTo }
@@ -211,6 +229,20 @@ class KrakenClient:
         konto = self._anfrage(Q_UEBERSICHT, {"konto": kontonummer}).get("account") or {}
         return auswerten(konto, jetzt)
 
+    def gas(self, kontonummer, jetzt):
+        """Gasvertrag und letzter Gaszählerstand (nur lesen). None, wenn das Konto nie Gas hatte."""
+        konto = self._anfrage(Q_GAS, {"konto": kontonummer}).get("account") or {}
+        ergebnis = gas_auswerten(konto, jetzt)
+        if ergebnis and ergebnis["zaehler_id"]:
+            daten = self._anfrage(Q_GAS_STAENDE, {"konto": kontonummer, "zaehler": ergebnis["zaehler_id"]})
+            knoten = [k["node"] for k in (daten.get("gasMeterReadings") or {}).get("edges") or []]
+            knoten = [n for n in knoten if n.get("value") not in (None, "")]
+            if knoten:
+                letzter = max(knoten, key=lambda n: _zeit(n["readAt"]))
+                ergebnis["letzter_stand"] = float(letzter["value"])
+                ergebnis["letzter_stand_am"] = _zeit(letzter["readAt"]).astimezone(BERLIN).date()
+        return ergebnis
+
     def zaehler_fuer(self, kontonummer, datum, zaehlernummer=None):
         """Zähler, über den Octopus am `datum` Strom liefert: dict(id, number, malo, ...)."""
         kandidaten, alle = [], []
@@ -283,4 +315,31 @@ def auswerten(konto, jetzt):
                     ergebnis["preis"] = round(float(saetze[0]["grossRate"]) / 100, 6)
                 ergebnis["tarif"] = (v.get("product") or {}).get("fullName")
                 ergebnis["vertragsende"] = _datum(v.get("validTo"))
+    return ergebnis
+
+
+def gas_auswerten(konto, jetzt):
+    """Der aktuelle Gasvertrag, sonst der zuletzt beendete."""
+    malos = [m for objekt in konto.get("allProperties") or [] for m in objekt.get("gasMalos") or []]
+    if not malos:
+        return None
+    paare = [(v, m) for m in malos for v in m.get("agreements") or []
+             if v.get("validFrom") and _zeit(v["validFrom"]) <= jetzt]
+    ergebnis = {"kontostand": None, "preis": None, "tarif": None, "vertragsende": None, "vertrag": "beendet",
+                "zaehlernummer": None, "zaehler_id": None, "letzter_stand": None, "letzter_stand_am": None}
+    for buch in konto.get("ledgers") or []:
+        if buch.get("ledgerType") == "GAS_LEDGER" and buch.get("balance") is not None:
+            ergebnis["kontostand"] = buch["balance"] / 100
+    malo = malos[0]
+    if paare:
+        vertrag, malo = max(paare, key=lambda p: _zeit(p[0]["validFrom"]))
+        ergebnis["tarif"] = (vertrag.get("product") or {}).get("fullName")
+        ergebnis["vertragsende"] = _datum(vertrag.get("validTo"))
+        if not vertrag.get("validTo") or _zeit(vertrag["validTo"]) > jetzt:
+            ergebnis["vertrag"] = "aktiv"
+            saetze = vertrag.get("unitRateGrossRateInformation") or []
+            if len(saetze) == 1:
+                ergebnis["preis"] = round(float(saetze[0]["grossRate"]) / 100, 6)
+    zaehler = (malo.get("meters") or [{}])[0]
+    ergebnis["zaehlernummer"], ergebnis["zaehler_id"] = zaehler.get("number"), zaehler.get("id")
     return ergebnis

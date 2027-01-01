@@ -1,7 +1,7 @@
 # Octopus-Germany-HomeAssistant
 
 Meldet den Stromzählerstand am 15. und am Monatsletzten (Stand 23:59 Uhr) an Octopus Energy Germany
-und zeigt Strompreis, Kontostand, letzten Zählerstand und Vertragsende. Nicht von Octopus.
+und zeigt Strompreis, Kontostand, letzten Zählerstand und Vertragsende. Hat oder hatte das Konto\nGas, erscheint zusätzlich das Gerät „Octopus Gas“ (nur Anzeige, Gasstände werden nicht gemeldet). Nicht von Octopus.
 
 ## Installation
 HACS → ⋮ → Benutzerdefinierte Repositories → diese Repo-URL, Typ „Integration“. Herunterladen,

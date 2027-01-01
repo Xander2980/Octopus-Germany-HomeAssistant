@@ -99,5 +99,24 @@ class UebersichtTest(unittest.TestCase):
         self.assertEqual((e["preis"], e["kontostand"], e["tarif"]), (0.335342, -12.34, "neu"))
 
 
+class GasTest(unittest.TestCase):
+    jetzt = dt.datetime(2027, 1, 1, tzinfo=UTC)
+
+    def konto(self, ende):
+        return {"ledgers": [{"ledgerType": "GAS_LEDGER", "balance": 0}], "allProperties": [
+            {"gasMalos": [{"meters": [{"id": "1", "number": "G1"}], "agreements": [
+                {"validFrom": "2023-10-31T23:00:00+00:00", "validTo": ende, "product": {"fullName": "neu"},
+                 "unitRateGrossRateInformation": [{"grossRate": "10"}]},
+                {"validFrom": "2021-10-31T23:00:00+00:00", "validTo": "2022-09-30T22:00:00+00:00",
+                 "product": {"fullName": "alt"}}]}]}, {"gasMalos": []}]}
+
+    def test_beendet_aktiv_ohne(self):
+        e = oa.gas_auswerten(self.konto("2024-04-16T22:00:00+00:00"), self.jetzt)
+        self.assertEqual((e["vertrag"], e["tarif"], e["preis"], e["zaehlernummer"]), ("beendet", "neu", None, "G1"))
+        e = oa.gas_auswerten(self.konto(None), self.jetzt)
+        self.assertEqual((e["vertrag"], e["preis"]), ("aktiv", 0.1))
+        self.assertIsNone(oa.gas_auswerten({"allProperties": [{"gasMalos": []}]}, self.jetzt))
+
+
 if __name__ == "__main__":
     unittest.main()

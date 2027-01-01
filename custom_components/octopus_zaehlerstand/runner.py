@@ -1,6 +1,7 @@
 """Verbindet die Meldelogik mit Home Assistant."""
 import asyncio
 import datetime as dt
+import logging
 from pathlib import Path
 
 from homeassistant.components import persistent_notification
@@ -83,7 +84,6 @@ class Runner:
         return lauf.run(termine, None, neu_versuchen=neu_versuchen)
 
     def _log(self, text):
-        import logging
         logging.getLogger(__package__).info("%s", text)
 
     def uebersicht(self):
@@ -101,4 +101,9 @@ class Runner:
         if staende:
             daten["letzter_stand"] = staende[-1]["wert"]
             daten["letzter_stand_am"] = staende[-1]["zeit"].astimezone(at.BERLIN).date()
+        try:
+            daten["gas"] = client.gas(konto, jetzt)
+        except oa.OctopusFehler as ex:  # Gas darf den Strom-Teil nie ausfallen lassen
+            logging.getLogger(__package__).warning("Gasdaten nicht lesbar: %s", ex)
+            daten["gas"] = None
         return daten
