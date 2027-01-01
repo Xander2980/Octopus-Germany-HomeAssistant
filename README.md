@@ -19,6 +19,8 @@ Inoffizielles Projekt, nicht von Octopus.
 
 ![Sensoren des Geräts Octopus Strom, Zählernummer geschwärzt](docs/screenshot-strom.png)
 
+![Sensoren des Geräts Octopus Gas, Zählernummer geschwärzt](docs/screenshot-gas.png)
+
 ### 💚 Support mich: ein Kaffee für den Zähler ☕⚡
 
 **Du tippst keinen Zählerstand mehr ab?** Dann spendier mir dafür gern einen Kaffee. 💚

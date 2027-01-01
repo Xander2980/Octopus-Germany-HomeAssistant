@@ -20,6 +20,8 @@ labels are quoted as they appear.
 
 ![Sensors of the Octopus Strom device, meter number blacked out](docs/screenshot-strom.png)
 
+![Sensors of the Octopus Gas device, meter number blacked out](docs/screenshot-gas.png)
+
 ### 💚 Support me: a coffee for the meter ☕⚡
 
 **No more typing in meter readings?** Then feel free to buy me a coffee for it. 💚
