@@ -42,6 +42,8 @@ class Runner:
     async def melden(self, datum=None, senden=None):
         o = self.optionen
         senden = o["senden"] if senden is None else senden
+        if not o.get("ha_sensor"):
+            raise HomeAssistantError("Kein Zählerstand-Sensor gewählt (Integration → Konfigurieren)")
         jetzt = dt_util.utcnow()
         if datum and at.sendezeitpunkt(datum, self.sendezeit) > jetzt:
             raise HomeAssistantError(
