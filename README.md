@@ -17,6 +17,8 @@ Inoffizielles Projekt, nicht von Octopus.
 
 ![Die Integration in Home Assistant mit den Geräten Octopus Strom und Octopus Gas](docs/screenshot.png)
 
+![Sensoren des Geräts Octopus Strom, Zählernummer geschwärzt](docs/screenshot-strom.png)
+
 ### 💚 Support mich: ein Kaffee für den Zähler ☕⚡
 
 **Du tippst keinen Zählerstand mehr ab?** Dann spendier mir dafür gern einen Kaffee. 💚
