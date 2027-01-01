@@ -1,0 +1,13 @@
+{
+  "domain": "octopus_zaehlerstand",
+  "name": "Octopus Germany Zählerstand",
+  "codeowners": ["@Xander2980"],
+  "config_flow": true,
+  "dependencies": ["recorder"],
+  "documentation": "https://github.com/Xander2980/Octopus-Germany-HomeAssistant",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Xander2980/Octopus-Germany-HomeAssistant/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

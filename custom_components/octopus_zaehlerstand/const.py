@@ -1,0 +1,11 @@
+DOMAIN = "octopus_zaehlerstand"
+HINWEIS_ID = "octopus_zaehlerstand"
+STANDARD = {
+    "senden": False,
+    "ha_sensor": "sensor.stromzahler_zahlerstand",
+    "ha_quellsensor": "sensor.ltibber_0100010800ff_in_k",
+    "max_alter_stunden": 3.0,
+    "max_kwh_pro_tag": 60.0,
+    "nachhol_tage": 7,
+    "max_versuche": 12,
+}

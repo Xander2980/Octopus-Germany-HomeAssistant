@@ -1,0 +1,51 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Octopus-Kundenportal",
+        "data": {
+          "email": "E-Mail",
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "anmeldung": "Anmeldung fehlgeschlagen",
+      "verbindung": "Octopus nicht erreichbar"
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "senden": "Zählerstand wirklich senden (aus = Probelauf)",
+          "ha_sensor": "Zählerstand-Sensor",
+          "ha_quellsensor": "Quellsensor (zeigt, ob der Lesekopf noch liefert)",
+          "max_alter_stunden": "Maximales Alter in Stunden",
+          "max_kwh_pro_tag": "Maximaler Verbrauch je Tag in kWh",
+          "nachhol_tage": "Nachholfenster in Tagen",
+          "max_versuche": "Maximale Fehlversuche"
+        }
+      }
+    }
+  },
+  "services": {
+    "melden": {
+      "name": "Zählerstand melden",
+      "description": "Fällige oder ein bestimmtes Ablesedatum bearbeiten",
+      "fields": {
+        "datum": {
+          "name": "Ablesedatum",
+          "description": "Leer = fällige Termine"
+        },
+        "senden": {
+          "name": "Senden",
+          "description": "Leer = Einstellung der Integration"
+        }
+      }
+    }
+  }
+}

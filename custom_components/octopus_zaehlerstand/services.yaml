@@ -1,0 +1,6 @@
+melden:
+  fields:
+    datum:
+      selector: {date: {}}
+    senden:
+      selector: {boolean: {}}

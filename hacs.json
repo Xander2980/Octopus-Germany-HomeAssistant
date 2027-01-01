@@ -1,0 +1,5 @@
+{
+  "name": "Octopus Germany Zählerstand",
+  "country": ["DE"],
+  "homeassistant": "2026.12.0"
+}

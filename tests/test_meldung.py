@@ -1,0 +1,103 @@
+import datetime as dt
+import sys
+import tempfile
+import types
+import unittest
+from pathlib import Path
+
+# Paket ohne __init__ laden, damit die Tests ohne Home Assistant laufen
+ORDNER = Path(__file__).resolve().parents[1] / "custom_components" / "octopus_zaehlerstand"
+paket = types.ModuleType("oz")
+paket.__path__ = [str(ORDNER)]
+sys.modules["oz"] = paket
+
+from oz import ha_quelle, meldung, status as st  # noqa: E402
+from oz import octopus_api as oa  # noqa: E402
+
+UTC = dt.timezone.utc
+TAG = dt.date(2026, 12, 31)
+
+
+def stand(wert, tag=TAG):
+    return {"value": str(wert), "wert": float(wert), "zeit": dt.datetime.combine(tag, dt.time(12), tzinfo=UTC),
+            "origin": "CUSTOMER"}
+
+
+class Kraken:
+    def __init__(self, vorhanden=()):
+        self.vorhanden, self.gesendet = list(vorhanden), []
+
+    def kontonummer(self, vorgabe=None):
+        return "konto"
+
+    def zaehler_fuer(self, *_):
+        return {"id": "1", "number": "Z", "malo": "M"}
+
+    def staende(self, *_):
+        return list(self.vorhanden)
+
+    def obis_code(self, *_):
+        return "1-0:1.8.0"
+
+    def melden(self, konto, zaehler, datum, wert, obis):
+        self.gesendet.append(wert)
+        self.vorhanden.append(stand(wert, datum))
+        return 1
+
+
+class LaufTest(unittest.TestCase):
+    def lauf(self, kraken, wert=12679, senden=True):
+        ordner = tempfile.TemporaryDirectory()
+        self.addCleanup(ordner.cleanup)
+        return meldung.Lauf(ha_lesen=lambda _: wert, kraken=kraken,
+                            status=st.Status(Path(ordner.name) / "s.json"),
+                            einstellungen=meldung.Einstellungen(), senden=senden, ausgabe=lambda *_: None)
+
+    def test_senden_probelauf_doppelt_unplausibel(self):
+        for kraken, extra, erwartet, gesendet in (
+                (Kraken(), {}, meldung.Ergebnis.GEMELDET, [12679]),
+                (Kraken(), {"senden": False}, meldung.Ergebnis.PROBELAUF, []),
+                (Kraken([stand(12679)]), {}, meldung.Ergebnis.SCHON_DA, []),
+                (Kraken([stand(12441, dt.date(2026, 12, 15))]), {"wert": 12000}, meldung.Ergebnis.FEHLGESCHLAGEN, [])):
+            self.assertEqual(self.lauf(kraken, **extra).termin(TAG), erwartet)
+            self.assertEqual(kraken.gesendet, gesendet)
+
+
+class Verlauf:
+    """Wie HA: der Anfangswert trägt den Zeitpunkt des Abfragebeginns."""
+    def __init__(self, geaendert):
+        self.geaendert = geaendert
+
+    def verlauf(self, entitaeten, start, ende):
+        zeit = max(self.geaendert, start).isoformat()
+        return {e: [{"state": "100", "last_changed": zeit, "attributes": {"unit_of_measurement": "kWh"}}]
+                for e in entitaeten}
+
+
+class QuelleTest(unittest.TestCase):
+    stich = dt.datetime(2026, 12, 31, 22, 59, tzinfo=UTC)
+
+    def test_frischer_wert(self):
+        verlauf = Verlauf(self.stich - dt.timedelta(hours=1))
+        self.assertEqual(ha_quelle.zaehlerstand_zum(verlauf, self.stich, "sensor.a", "sensor.b"), 100)
+
+    def test_veralteter_wert_wird_erkannt(self):
+        verlauf = Verlauf(self.stich - dt.timedelta(days=5))
+        with self.assertRaises(ha_quelle.UngueltigerWert):
+            ha_quelle.zaehlerstand_zum(verlauf, self.stich, "sensor.a", "sensor.b")
+
+
+class UebersichtTest(unittest.TestCase):
+    def test_preis_kontostand_vertrag(self):
+        konto = {"ledgers": [{"ledgerType": "ELECTRICITY_LEDGER", "balance": -1234}],
+                 "allProperties": [{"electricityMalos": [{"agreements": [
+                     {"validFrom": "2023-05-03T22:00:00+00:00", "validTo": "2023-07-01T22:00:00+00:00",
+                      "product": {"fullName": "alt"}, "unitRateGrossRateInformation": [{"grossRate": "36.8305"}]},
+                     {"validFrom": "2026-12-14T23:00:00+00:00", "validTo": "2027-12-14T23:00:00+00:00",
+                      "product": {"fullName": "neu"}, "unitRateGrossRateInformation": [{"grossRate": "33.5342"}]}]}]}]}
+        e = oa.auswerten(konto, dt.datetime(2027, 1, 1, tzinfo=UTC))
+        self.assertEqual((e["preis"], e["kontostand"], e["tarif"]), (0.335342, -12.34, "neu"))
+
+
+if __name__ == "__main__":
+    unittest.main()
