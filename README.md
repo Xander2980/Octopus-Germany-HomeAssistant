@@ -14,9 +14,5 @@ Läuft beim Start, zur eingestellten Uhrzeit (Vorgabe 01:00) sowie zu den Wieder
 veraltete oder unplausible Werte werden nicht gesendet. Aktion `octopus_zaehlerstand.melden` für
 Probelauf oder Nachmelden.
 
-## Herkunft
-Die Wahl der API-Felder für Preis und Kontostand orientiert sich an
-[thecem/octopus_germany](https://github.com/thecem/octopus_germany) (MIT).
-
 ## Tests
     python -m unittest discover -s tests
