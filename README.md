@@ -27,6 +27,8 @@ Inoffizielles Projekt, nicht von Octopus.
 
 [![Unterstütze mich auf Ko-fi](https://img.shields.io/badge/Ko--fi-Unterst%C3%BCtze_mich-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/xander29)
 
+🐙 **Noch nicht bei Octopus?** [Wechsle über meinen Freunde-werben-Link](https://share.octopusenergy.de/sepia-macaw-322) (Werbelink: Ich bekomme dafür eine Prämie).
+
 ## Voraussetzungen
 
 - Home Assistant ab 2026.12.0 mit aktivem Recorder

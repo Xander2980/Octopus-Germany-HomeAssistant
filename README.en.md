@@ -28,6 +28,8 @@ labels are quoted as they appear.
 
 [![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-Support_me-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/xander29)
 
+🐙 **Not with Octopus yet?** [Switch using my referral link](https://share.octopusenergy.de/sepia-macaw-322) (referral link: I receive a reward for it).
+
 ## Requirements
 
 - Home Assistant 2026.12.0 or newer with the recorder enabled
