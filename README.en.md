@@ -16,6 +16,8 @@ account balance, last meter reading and contract end. If the account has or had 
 Unofficial project, not affiliated with Octopus. The user interface of the integration is in German, so German
 labels are quoted as they appear.
 
+![The integration in Home Assistant with the devices Octopus Strom and Octopus Gas](docs/screenshot.png)
+
 ### 💚 Support me: a coffee for the meter ☕⚡
 
 **No more typing in meter readings?** Then feel free to buy me a coffee for it. 💚
