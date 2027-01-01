@@ -7,7 +7,7 @@ Language / Sprache: [English](README.en.md) | [Deutsch](README.md)
 [![Release](https://img.shields.io/github/v/release/Xander2980/Octopus-Germany-HomeAssistant?logo=github)](https://github.com/Xander2980/Octopus-Germany-HomeAssistant/releases)
 ![Home Assistant ≥ 2026.12.0](https://img.shields.io/badge/Home_Assistant_%E2%89%A5-2026.12.0-41BDF5?logo=homeassistant&logoColor=white)
 [![License MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Xander2980/Octopus-Germany-HomeAssistant)
+[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-1e90ff)](https://deepwiki.com/Xander2980/Octopus-Germany-HomeAssistant)
 
 Automatically reports your electricity meter reading to Octopus Energy Germany and shows electricity price,
 account balance, last meter reading and contract end. If the account has or had gas, an additional device
